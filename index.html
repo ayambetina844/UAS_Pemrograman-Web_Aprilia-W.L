@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>UMKM Desa Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #b67aac;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #8e2c64, #c04b8a);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('toko.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 36px;
+}
+
+/* SECTION */
+section {
+    padding: 40px 20px;
+    background: white;
+    margin: 30px auto;
+    max-width: 1100px;
+    border-radius: 10px;
+}
+
+/* PRODUK */
+.produk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card.big img {
+    height: 300px;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content strong {
+    font-size: 20px;
+    color: #8e2c64;
+}
+
+/* FORM */
+input, select, button {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #4e2b44;
+}
+
+button {
+    background: #8e2c64;
+    color: rgb(214, 140, 183);
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b63a7e;
+}
+
+/* FOOTER */
+footer {
+    background: #8e2c64;
+    color: rgb(189, 123, 163);
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>UMKM Desa Digital</h1>
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#produk">Produk</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+</header>
+
+<section id="beranda" class="hero">
+    <h2>Pusat Produk UMKM Desa</h2>
+    <p>Belanja produk lokal berkualitas langsung dari desa</p>
+</section>
+
+<section id="profil">
+    <h2>Profil UMKM Desa</h2>
+    <p>
+        UMKM Desa Digital merupakan media promosi dan pemasaran
+        produk unggulan desa yang bertujuan mendukung pertumbuhan
+        ekonomi masyarakat melalui pemanfaatan teknologi digital.
+    </p>
+</section>
+
+<section id="produk">
+    <h2>Katalog Produk</h2>
+
+    <select onchange="filterProduk(this.value)">
+        <option value="all">Semua Produk</option>
+        <option value="makanan">Makanan</option>
+        <option value="kerajinan">Kerajinan</option>
+    </select>
+
+    <div class="produk">
+
+        <!-- MAKANAN -->
+        <div class="card makanan big">
+            <img src="kripik singkong.jpeg" alt="Keripik Singkong">
+            <div class="card-content">
+                <strong>Keripik Singkong</strong>
+                <p>Rp12.000</p>
+            </div>
+        </div>
+
+        <div class="card makanan">
+            <img src="stick pisang.jpg" alt="Stick Pisang">
+            <div class="card-content">
+                <strong>Stick Pisang</strong>
+                <p>Rp15.000</p>
+            </div>
+        </div>
+
+        <div class="card makanan">
+            <img src="brem.jpg" alt="Brem Madiun">
+            <div class="card-content">
+                <strong>Brem Madiun</strong>
+                <p>Rp18.000</p>
+            </div>
+        </div>
+
+        <!-- KERAJINAN -->
+        <div class="card kerajinan">
+            <img src="asbak kayu.jpg" alt="Asbak Kayu">
+            <div class="card-content">
+                <strong>Asbak Kayu</strong>
+                <p>Rp20.000</p>
+            </div>
+        </div>
+
+        <div class="card kerajinan">
+            <img src="capil bambu.jpg" alt="Capil Bambu">
+            <div class="card-content">
+                <strong>Capil Bambu</strong>
+                <p>Rp35.000</p>
+            </div>
+        </div>
+
+        <div class="card kerajinan">
+            <img src="gelas kayu.jpg" alt="Gelas Kayu">
+            <div class="card-content">
+                <strong>Gelas Kayu</strong>
+                <p>Rp30.000</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="kontak">
+    <h2>Kontak & Pemesanan</h2>
+
+    <form onsubmit="return validasiForm()">
+        <input type="text" id="nama" placeholder="Nama Lengkap">
+        <input type="text" id="kontakPemesan" placeholder="Nomor HP">
+        <input type="text" id="produkPesan" placeholder="Produk yang Dipesan">
+        <button type="submit">Kirim Pesanan</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2025 UMKM Desa Digital</p>
+</footer>
+
+<script>
+function validasiForm() {
+    let nama = document.getElementById("nama").value;
+    let kontak = document.getElementById("kontakPemesan").value;
+    let produk = document.getElementById("produkPesan").value;
+
+    if (nama === "" || kontak === "" || produk === "") {
+        alert("Semua data harus diisi!");
+        return false;
+    }
+
+    alert("Pesanan berhasil dikirim!");
+    return true;
+}
+
+function filterProduk(kategori) {
+    document.querySelectorAll(".card").forEach(item => {
+        item.style.display =
+            kategori === "all" || item.classList.contains(kategori)
+            ? "block"
+            : "none";
+    });
+}
+</script>
+
+</body>
+</html>
